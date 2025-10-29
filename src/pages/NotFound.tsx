@@ -1,9 +1,8 @@
-import Page from "../components/Page";
-export default function Clients() {
+export default function NotFound() {
   return (
-    <Page>
-      <h1 className="text-2xl font-semibold text-purple-700">Clients</h1>
-      <div className="rounded border bg-white p-4">Coming soon</div>
-    </Page>
+    <div className="space-y-2">
+      <h1 className="text-xl font-semibold">Page not found</h1>
+      <p className="text-gray-600">The page you’re after doesn’t exist.</p>
+    </div>
   );
 }

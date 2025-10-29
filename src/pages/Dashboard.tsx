@@ -1,44 +1,35 @@
 import Page from "../components/Page";
-import { useQuery } from "@tanstack/react-query";
-import { api } from "../api/client";
 
 export default function Dashboard() {
-  const { data, isLoading, isError } = useQuery({
-    queryKey: ["health"],
-    queryFn: async () => (await api.get("/api/v1/health")).data,
-    refetchOnWindowFocus: false,
-  });
+  async function checkApi() {
+    try {
+      const url = `${import.meta.env.VITE_API_BASE_URL}/api/v1/health`;
+      console.log("Checking API:", url);
+      const res = await fetch(url, { method: "GET" });
+      console.log("Status:", res.status);
+      const data = await res.json();
+      console.log("JSON:", data);
+      alert(`API responded: ${JSON.stringify(data)}`);
+    } catch (e) {
+      console.error("API check failed:", e);
+      alert("API check failed — see console.");
+    }
+  }
 
   return (
     <Page>
       <h1 className="text-2xl font-semibold text-purple-700">Dashboard</h1>
 
-      <div className="grid md:grid-cols-3 gap-4">
-        <div className="rounded border bg-white p-4">
-          <div className="text-xs uppercase text-gray-500">API</div>
-          <div className="text-sm mt-1">
-            {isLoading && "Checking…"}
-            {isError && <span className="text-red-600">Unavailable</span>}
-            {data && <code className="text-emerald-700">{JSON.stringify(data)}</code>}
-          </div>
-        </div>
-
-        <div className="rounded border bg-white p-4">
-          <div className="text-xs uppercase text-gray-500">Clients</div>
-          <div className="text-2xl font-semibold">0</div>
-        </div>
-        <div className="rounded border bg-white p-4">
-          <div className="text-xs uppercase text-gray-500">Projects</div>
-          <div className="text-2xl font-semibold">0</div>
-        </div>
-      </div>
-
       <div className="rounded border bg-white p-4">
-        <div className="text-sm text-gray-500 mb-2">Welcome</div>
-        <p className="text-gray-700">
-          This panel shows FastAPI health from <code>/api/v1/health</code>. When you add endpoints,
-          we’ll light up the other cards.
+        <p className="text-sm text-gray-600 mb-3">
+          Click the button to call <code>/api/v1/health</code>.
         </p>
+        <button
+          className="rounded bg-gray-900 text-white px-4 py-2 hover:opacity-90"
+          onClick={checkApi}
+        >
+          Check API health
+        </button>
       </div>
     </Page>
   );

@@ -1,26 +1,14 @@
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
-/* ...other imports... */
-
-function RoutedContent() {
-  const location = useLocation();
-  return (
-    <>
-      <TitleSetter />
-      <AnimatePresence mode="wait">
-        <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/clients" element={<Clients />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/invoices" element={<Invoices />} />
-          <Route path="/tasks" element={<Tasks />} />
-          <Route path="/settings" element={<Settings />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </AnimatePresence>
-    </>
-  );
-}
+import Header from "./components/Header";
+import Sidebar from "./components/Sidebar";
+import Dashboard from "./pages/Dashboard";
+import Clients from "./pages/Clients";
+import Projects from "./pages/Projects";
+import Invoices from "./pages/Invoices";
+import Tasks from "./pages/Tasks";
+import Settings from "./pages/Settings";
+import NotFound from "./pages/NotFound";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import "./index.css";
 
 export default function App() {
   return (
@@ -30,11 +18,18 @@ export default function App() {
         <div className="flex">
           <Sidebar />
           <main className="flex-1 p-6">
-            <RoutedContent />
+            <Routes>
+              <Route path="/" element={<Dashboard />} />
+              <Route path="/clients" element={<Clients />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/invoices" element={<Invoices />} />
+              <Route path="/tasks" element={<Tasks />} />
+              <Route path="/settings" element={<Settings />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
           </main>
         </div>
       </div>
     </BrowserRouter>
   );
 }
-

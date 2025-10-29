@@ -1,9 +1,8 @@
-import Page from "../components/Page";
-export default function Clients() {
+export default function Settings() {
   return (
-    <Page>
-      <h1 className="text-2xl font-semibold text-purple-700">Clients</h1>
+    <div className="space-y-4">
+      <h1 className="text-2xl font-semibold text-purple-700">Settings</h1>
       <div className="rounded border bg-white p-4">Coming soon</div>
-    </Page>
+    </div>
   );
 }
