@@ -1,20 +1,40 @@
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
+/* ...other imports... */
+
+function RoutedContent() {
+  const location = useLocation();
+  return (
+    <>
+      <TitleSetter />
+      <AnimatePresence mode="wait">
+        <Routes location={location} key={location.pathname}>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/clients" element={<Clients />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/invoices" element={<Invoices />} />
+          <Route path="/tasks" element={<Tasks />} />
+          <Route path="/settings" element={<Settings />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </AnimatePresence>
+    </>
+  );
+}
+
 export default function App() {
   return (
-    <div className="min-h-screen text-gray-900">
-      <header className="h-14 border-b bg-white flex items-center px-4 justify-between">
-        <div className="font-semibold">Strategic Assurance Platform</div>
-        <div className="text-sm text-gray-500">Logged in as Admin</div>
-      </header>
-
-      <main className="p-6">
-        <h1 className="text-5xl font-bold text-purple-700 bg-yellow-200 p-4">
-          Tailwind is Working 🎉
-        </h1>
-        <p className="mt-4 text-gray-700">
-          If this is purple text on a yellow block, we are good.
-        </p>
-      </main>
-    </div>
+    <BrowserRouter>
+      <div className="min-h-screen bg-gray-100 text-gray-900">
+        <Header />
+        <div className="flex">
+          <Sidebar />
+          <main className="flex-1 p-6">
+            <RoutedContent />
+          </main>
+        </div>
+      </div>
+    </BrowserRouter>
   );
 }
 
